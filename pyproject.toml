@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photil"
+version = "0.1.0"
+description = "Tools for managing and searching a photo collection stored in year-based directories."
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "numpy",
+    "tqdm",
+    "open_clip_torch",
+    "torch",
+    "Pillow",
+    "plotly",
+    "dash",
+    "scikit-learn",
+    "imagebind @ git+https://github.com/facebookresearch/ImageBind",
+    "transformers",
+    "qwen-vl-utils",
+]
+
+[project.scripts]
+photil-embed = "embed_images:main"
+photil-search = "search_images:main"
+photil-viz = "visualize_embeddings:main"
+photil-clean = "photil:main"
+
+[tool.setuptools]
+py-modules = ["embed_images", "search_images", "visualize_embeddings", "photil"]
+packages = ["embedders"]
